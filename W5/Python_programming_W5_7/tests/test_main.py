@@ -1,18 +1,18 @@
-import unittest
 import subprocess
 import sys
+import unittest
+from pathlib import Path
+
+TASK = Path(__file__).resolve().parents[1]
 
 class TestMainProgram(unittest.TestCase):
     def test_word_analysis(self):
-        user_input = "sky\nis\nblue\n\n"
         result = subprocess.run(
-            [sys.executable, "main.py"],
-            input=user_input.encode(),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
+            [sys.executable, str(TASK / "main.py")],
+            input="sky\nis\nblue\n\n",
+            cwd=TASK, capture_output=True, text=True, check=True
         )
-        output = result.stdout.decode()
-
+        output = result.stdout
         self.assertIn("Program starting.", output)
         self.assertIn("- 3 Words", output)
         self.assertIn("- 9 Characters", output)
