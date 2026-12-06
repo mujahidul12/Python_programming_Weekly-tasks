@@ -1,0 +1,23 @@
+name: Python tests
+
+on:
+  push:
+    paths:
+      - 'W8/Python_programming_W8_5/**'
+  pull_request:
+    paths:
+      - 'W8/Python_programming_W8_5/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: W8/Python_programming_W8_5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
